@@ -1,167 +1,145 @@
-/* Interesting toys — minimal accessible stylesheet.
-   Follows the principles in /design.md:
+/* Richard Stirling's site.
    - Semantic HTML, high contrast, visible focus state
    - Works without JS, reflows at 400% zoom, respects reduced motion
-   - No web fonts, no third-party requests
+   - No third-party requests: the one typeface, Libre Caslon Text, is served from here
 */
+
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --bg: #ffffff;
-  --text: #0b0c0c;
-  --text-muted: #505a5f;
-  --link: #1d70b8;
-  --link-hover: #003078;
-  --link-visited: #4c2c92;
-  --border: #b1b4b6;
-  --surface: #f3f2f1;
-  --focus-bg: #ffdd00;
-  --focus-text: #0b0c0c;
-  --max-width: 44rem;
+  --text: #1b1f1d;
+  --muted: #555c58;
+  --green: #24523f;
+  --rule: #d5d9d6;
 }
 
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  background: #fff;
   color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
+  font-family: "Libre Caslon Text", "Big Caslon", Baskerville, Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 
 .container {
-  max-width: var(--max-width);
+  max-width: 41rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
-/* Skip link */
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible,
+.table-wrap:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   padding: 0.75rem 1rem;
-  background: var(--focus-bg);
-  color: var(--focus-text);
-  text-decoration: underline;
-  font-weight: 700;
+  background: #fff;
 }
-.skip-link:focus {
-  left: 0;
-  z-index: 100;
-  outline: 3px solid var(--focus-text);
-}
+.skip-link:focus { left: 0; z-index: 1; }
 
-/* Header */
-.site-header {
-  border-bottom: 1px solid var(--border);
-  padding: 1rem 0;
-  margin-bottom: 2.5rem;
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
 }
-.site-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-.site-title a {
-  color: var(--text);
-  text-decoration: none;
-}
-.site-title a:hover { text-decoration: underline; }
+h1 { font-size: 2.25rem; margin: 0 0 1rem; }
+h2 { font-size: 1.4375rem; margin: 3rem 0 0.75rem; }
+h3 { font-size: 1.1875rem; margin: 0 0 0.25rem; }
+p, ul { margin: 0 0 1.25rem; }
 
-/* Headings */
-h1 {
-  font-size: 2.25rem;
-  line-height: 1.15;
-  margin: 0 0 0.75rem;
-  font-weight: 700;
-}
-.lede {
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  margin: 0 0 2.5rem;
-}
+/* Header and footer */
+.site-header { padding: 2rem 0 4rem; }
+.site-header p { margin: 0; }
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
 
-/* Toys list */
-.toys {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.toy {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border);
-}
-.toy:last-child { border-bottom: 1px solid var(--border); }
-
-.toy-title {
-  font-size: 1.375rem;
-  line-height: 1.25;
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-}
-.toy-meta {
-  margin: 0 0 0.75rem;
-  color: var(--text-muted);
-  font-size: 1rem;
-}
-.toy-summary {
-  margin: 0 0 0.75rem;
-  max-width: 38rem;
-}
-.toy-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-size: 1rem;
-}
-.toy-links li { margin: 0; }
-
-/* Links */
-a {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-a:hover { color: var(--link-hover); }
-a:visited { color: var(--link-visited); }
-a:focus {
-  outline: 3px solid var(--focus-bg);
-  outline-offset: 0;
-  background: var(--focus-bg);
-  color: var(--focus-text);
-  text-decoration: none;
-  box-shadow: 0 -2px var(--focus-bg), 0 4px var(--focus-text);
-}
-
-/* Footer */
 .site-footer {
-  margin-top: 4rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 1rem;
+  margin-top: 5rem;
+  padding: 0 0 3rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
-.site-footer p { margin: 0; }
+.site-footer p { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Home page */
+.home { padding-top: 5rem; }
+.home h1 { font-size: 2.75rem; }
+.intro { margin-bottom: 4rem; }
+
+.entries { list-style: none; margin: 1.5rem 0 4rem; padding: 0; }
+.entries li { margin-bottom: 2rem; }
+.entries p { margin: 0; }
+.date { color: var(--muted); font-size: 0.9375rem; }
+
+/* Posts */
+.post > .date { margin-bottom: 2.5rem; }
+.post li { margin-bottom: 0.5rem; }
+.post figure { margin: 2.5rem 0; }
+.post img { display: block; width: 100%; height: auto; }
+.post .note { margin-top: 3rem; color: var(--muted); font-style: italic; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; }
+table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
+th, td {
+  padding: 0.75rem 1.25rem 0.75rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+th { font-weight: 700; }
 
-/* Small screens */
+.more ul { list-style: none; padding: 0; }
+.more li { margin-bottom: 0.5rem; }
+
+@media (min-width: 60rem) {
+  .post figure { margin-left: -4rem; margin-right: -4rem; }
+}
 @media (max-width: 30rem) {
-  body { font-size: 1rem; }
-  h1 { font-size: 1.75rem; }
-  .lede { font-size: 1.125rem; margin-bottom: 2rem; }
+  .home { padding-top: 3rem; }
+  .home h1 { font-size: 2.25rem; }
+  h1 { font-size: 1.875rem; }
+  .site-header { padding-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

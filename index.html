@@ -1,77 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interesting toys</title>
-  <meta name="description" content="A small collection of specs, prototypes, and experiments.">
-  <meta name="theme-color" content="#0b0c0c">
-  <link rel="stylesheet" href="assets/styles.css">
+  <title>Richard Stirling</title>
+  <meta name="description" content="Notes by Richard Stirling on AI, government and how work gets done, with a few things he has built.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Richard Stirling">
+  <meta property="og:description" content="Notes by Richard Stirling on AI, government and how work gets done, with a few things he has built.">
+  <meta property="og:url" content="https://rchards.github.io/">
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="site-header" role="banner">
-    <div class="container">
-      <p class="site-title"><a href="/">Interesting toys</a></p>
-    </div>
-  </header>
+  <main id="main" class="container home">
+    <h1>Richard Stirling</h1>
+    <p class="intro">I run Oxford Insights, which advises governments on AI. This is my own site, where I keep notes on things I am working out and a few things I have made. The views here are mine.</p>
 
-  <main id="main" class="container" role="main">
-    <h1>Interesting toys</h1>
-    <p class="lede">A small, growing collection of specs, prototypes, and things I've been playing with.</p>
-
-    <!--
-      TOYS LIST
-      =========
-      To add a new toy, copy the <li class="toy"> template below and insert it
-      between the TOYS:START and TOYS:END markers, newest first.
-
-      Template:
-
-      <li class="toy">
-        <h2 class="toy-title"><a href="{primary link}">{title}</a></h2>
-        <p class="toy-meta">
-          <time datetime="{YYYY-MM-DD}">{human date}</time>
-          <span aria-hidden="true"> · </span>
-          <span class="toy-kind">{kind, e.g. Spec / Prototype / Note}</span>
-        </p>
-        <p class="toy-summary">{one-sentence description}</p>
-        <ul class="toy-links">
-          <li><a href="{link}">{label}</a></li>
-          ...
-        </ul>
+    <h2>Writing</h2>
+    <ul class="entries">
+      <!-- WRITING:START. Newest first. Each post lives in /writing/<slug>/ -->
+      <li>
+        <h3><a href="/writing/delegation-with-limits/">Delegation with limits</a></h3>
+        <p>How much authority to give AI agents, and where it should stop.</p>
+        <p class="date"><time datetime="2026-12-20">20 December 2026</time></p>
       </li>
+      <!-- WRITING:END -->
+    </ul>
 
-      If a toy needs its own page (prototype, demo, assets), put it under
-      /toys/<slug>/ and link to /toys/<slug>/ as the primary link.
-    -->
-    <ul class="toys">
-      <!-- TOYS:START -->
-      <li class="toy">
-        <h2 class="toy-title">
-          <a href="https://github.com/rchards/rchards.github.io/blob/master/design.md">design.md — a GOV.UK-compliant DESIGN.md</a>
-        </h2>
-        <p class="toy-meta">
-          <time datetime="2026-04-23">23 April 2026</time>
-          <span aria-hidden="true"> · </span>
-          <span class="toy-kind">Spec</span>
-        </p>
-        <p class="toy-summary">
-          A Stitch-compatible <a href="https://github.com/google-labs-code/design.md">DESIGN.md</a> that encodes the <a href="https://design-system.service.gov.uk/">GOV.UK Design System</a> as constraints for AI UI-generation tools. Drop it into a Stitch project (or pass it to Claude / Cursor / v0) to get WCAG 2.2 AA, GOV.UK-styled output.
-        </p>
-        <ul class="toy-links">
-          <li><a href="https://github.com/rchards/rchards.github.io/blob/master/design.md">View on GitHub</a></li>
-          <li><a href="https://raw.githubusercontent.com/rchards/rchards.github.io/master/design.md">Raw file (for AI tools)</a></li>
-        </ul>
+    <h2>Interesting toys</h2>
+    <ul class="entries">
+      <!-- TOYS:START. Newest first. A toy that needs its own page goes in /toys/<slug>/ -->
+      <li>
+        <h3><a href="https://github.com/rchards/rchards.github.io/blob/master/design.md">A GOV.UK-compliant DESIGN.md</a></h3>
+        <p>A Stitch-compatible <a href="https://github.com/google-labs-code/design.md">DESIGN.md</a> that encodes the <a href="https://design-system.service.gov.uk/">GOV.UK Design System</a> as constraints for AI UI-generation tools. Drop it into a Stitch project, or pass it to Claude, Cursor or v0, to get WCAG 2.2 AA, GOV.UK-styled output. There is a <a href="https://raw.githubusercontent.com/rchards/rchards.github.io/master/design.md">raw file for AI tools</a>.</p>
+        <p class="date"><time datetime="2026-04-23">23 April 2026</time></p>
       </li>
       <!-- TOYS:END -->
     </ul>
   </main>
 
-  <footer class="site-footer" role="contentinfo">
+  <footer class="site-footer">
     <div class="container">
-      <p>Source on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
     </div>
   </footer>
 </body>

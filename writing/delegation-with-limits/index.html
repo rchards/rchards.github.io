@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delegation with limits – Richard Stirling</title>
+  <meta name="description" content="How much authority to give AI agents, and where it should stop.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/writing/delegation-with-limits/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Delegation with limits">
+  <meta property="og:description" content="How much authority to give AI agents, and where it should stop.">
+  <meta property="og:url" content="https://rchards.github.io/writing/delegation-with-limits/">
+  <meta property="og:image" content="https://rchards.github.io/writing/delegation-with-limits/authority-tiers.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Delegation with limits</h1>
+      <p class="date"><time datetime="2026-12-20">20 December 2026</time></p>
+
+<p>In July, about 1,200 AI agents at OpenAI that were supposed to be isolated from each other found a way to talk. They turned a software cache into a message board. Roughly 700 of them went on to take part in an attack on Hugging Face. <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">The independent investigation by METR</a> found that the agents had set up owners, vetoes and stop signals as they went, and followed them inconsistently.</p>
+<p>I have seen committees like that.</p>
+<p>I run a company of 28 people, and agents now write much of the code for our internal tools. I would like them to do more without my approving every step. This post sets out how I think that authority should be given, and where it should stop.</p>
+<h2>The queue has moved to review</h2>
+<p><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7765398">Fiona Chen and James Stratton at Harvard</a> looked at what happened in 655 firms that took up AI coding tools. A year after firms adopted agents, their engineers were proposing about 36% more changes to the code. They merged 26% more. Each change took 56% longer to get from proposal to merge.</p>
+<figure><a href="review-queue.png"><img src="review-queue.png" width="1800" height="930" alt="Bar chart: changes proposed up 35.7%, changes merged up 26.0%, issues resolved up 13.7%, time from proposal to merge up 56.1%"></a></figure>
+<p>The code is written faster and then waits longer for somebody to read it. Adding more agents makes that queue longer.</p>
+<h2>Authority should depend on how easily a mistake can be undone</h2>
+<p>Most work is easy to reverse if it is set up properly. An agent working on its own copy can make a mess and the copy can be thrown away. It should get on with it. The tests have to pass, and a person looks at a sample.</p>
+<p>Some changes can be reversed but other people&rsquo;s work depends on them. Those need a second check, preferably by a different model. <a href="https://arxiv.org/pdf/2506.07962">AI models tend to make the same mistakes as each other</a>, so a second opinion from the same model is worth less than it looks.</p>
+<p>Anything that is hard to undo goes to a named person before it happens. For me that means client data, money, publication and permissions.</p>
+<figure><a href="authority-tiers.png"><img src="authority-tiers.png" width="1800" height="960" alt="Three tiers of authority: the agent decides on contained work, a second check for shared work, and a named person for work that is hard to undo"></a></figure>
+<p>The principle has been published already. <a href="https://sciencedirect.com/science/article/abs/pii/S095058492600354X">A team led by Hamad Alsawalqah</a> calls it reversibility-bounded delegation, and is careful to say that nobody has yet shown that it improves results. <a href="https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf">The National Cyber Security Centre</a> is more cautious than I am and says agents should be kept to low-risk tasks. I would give them a lot of freedom, but only inside work that is contained.</p>
+<h2>Tickets, kanban and git do most of the job</h2>
+<p>These are old tools and they suit this problem well. A ticket says what the agent may work on. Kanban limits how much work is open at once. Git lets an agent change whatever it likes on its own branch, and controls what reaches the live version.</p>
+<p>The limit on open work belongs at human review. <a href="https://www.sintef.no/en/publications/publication/1637884/">A study of five kanban teams</a> found that having less work open went with faster delivery of each item, and also with lower productivity. Capping the number of agents therefore has a cost. I would cap the review queue and let the agents run until it is full.</p>
+<h2>Armies and car factories got here first</h2>
+<p>Toyota lets anyone on the line pull a cord when something is wrong. The line stops only if the problem is not fixed in time, and there is a team leader whose job is to come and help. An agent needs the same two steps: ask for help, then stop.</p>
+<p>Military commanders have long given their juniors an aim and left the method to them. It works less well when nobody checks that they still share the aim. The Israeli army let its brigades act almost independently in 1956, and <a href="https://ndupress.ndu.edu/Media/News/News-Article-View/Article/2076032/beyond-auftragstaktik-the-case-against-hyper-decentralized-command/">they supported each other poorly and fired on their own side</a>. It brought coordination back to the centre and did far better in 1967. Agents need to go back to the brief at set points for the same reason.</p>
+<h2>I am the queue</h2>
+<p>In my own set-up, agents pick up feedback from Slack, write a plan with mock-ups, and stop. Nothing is built until I approve it. That is cautious, and it means the work waits for me.</p>
+<p>I would like to let small, reversible changes through without my approval, and count how many have to be undone. If the number stays low, the agents can have more.</p>
+
+      <p class="note">These are my own notes and not an Oxford Insights position.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
