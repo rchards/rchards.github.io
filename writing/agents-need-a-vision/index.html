@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents need a vision before they need tickets – Richard Stirling</title>
+  <meta name="description" content="Agents are good at improving a tool. Deciding what the tool should be is still a person’s job.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/writing/agents-need-a-vision/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Agents need a vision before they need tickets">
+  <meta property="og:description" content="Agents are good at improving a tool. Deciding what the tool should be is still a person’s job.">
+  <meta property="og:url" content="https://rchards.github.io/writing/agents-need-a-vision/">
+  <meta property="og:image" content="https://rchards.github.io/writing/agents-need-a-vision/vision-loops.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Agents need a vision before they need tickets</h1>
+      <p class="date"><time datetime="2026-12-21">21 December 2026</time></p>
+
+<p>We monitor Slack for user feedback on our internal tools. When a colleague says that something is awkward, a cheap agent notices within the hour and passes it on. A team of agents turns the feedback into a ticket, a plan and some mock-ups. I decide what gets built, and the agents then build, test and release it.</p>
+<p>It is a good way to improve a tool. It does not tell you whether you have the right tool.</p>
+<p>Feedback like this comes from the people who are comfortable giving it in Slack. Each comment is useful. A tool improved only from the comments of five people will still come to suit those five people. Agents make that more likely, because they act on feedback quickly and they do not get bored.</p>
+<h2>There are two kinds of work here</h2>
+<p>The first is deciding what the service should be. That needs research with the people who will use it, some service design, and a vision short enough to fit on a page. A person has to own it.</p>
+<p>The second is making the service better. That is faults, feedback and quality checks, and agents can do most of it.</p>
+<p>I would show the difference in the version number. A new vision is a new whole number. Improvements within it are 1.1, 1.2 and so on. Anyone looking at the release notes can then see which kind of decision was made.</p>
+<figure><a href="vision-loops.png"><img src="vision-loops.png" width="1800" height="1110" alt="Two loops: people research, design and write the vision; agents take feedback, tickets, building and release within it"></a></figure>
+<p>A few rules hold the two together:</p>
+<ul>
+<li>Every ticket names the part of the vision it serves. If it serves none, it goes back to a person.</li>
+<li>Agents can report that the vision no longer fits. They cannot change it.</li>
+<li>When several tickets pull against the same principle, somebody looks at the principle.</li>
+</ul>
+<h2>AI can help with the research, up to a point</h2>
+<p>AI is getting good at interviewing real people. In <a href="https://arxiv.org/pdf/2609.29143">one study of 317 people</a>, AI interviewers covered more themes than human ones in three of the four topics. The human interviewers got deeper answers in one topic, and more emotion throughout. Only 24 of the interviews were led by people, so this is indicative. I would use AI to reach more people, and keep human interviewers for sensitive subjects.</p>
+<p>Asking AI to pretend to be your users is a different matter. <a href="https://arxiv.org/pdf/2607.26348">A test against two large surveys</a> found that the models got the overall averages broadly right. They also exaggerated the differences between groups of people, by two to four times, and often picked the wrong group to design for. In a public service, that could build a stereotype into the design.</p>
+<p>The <a href="https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs">GOV.UK Service Manual</a> has a sound rule for this. Opinions that do not come from users are assumptions until research proves them. It applies to AI models as much as to chief executives.</p>
+<h2>Good tickets will not rescue a poor idea</h2>
+<p>I like a well-written ticket. It sets the scope, records who agreed to it and leaves a trail. It is a stretch to say that it also leads to better software.</p>
+<p><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.84/LIPIcs.ESEM.2026.84.pdf">A study of 88,052 code changes</a> found no reliable sign of that. Changes with a specification had about as many defects as changes without one, and better specifications made no difference. Few of them were built by agents from start to finish, so the question is still open for this way of working. For now I would expect quality to come from the vision, the tests and the review.</p>
+<h2>Where I would start</h2>
+<p>Each of our tools should have a one-page vision with one owner. Before writing it, we should talk to the people who have said nothing about the tool. Monitoring Slack will not pick them up.</p>
+
+      <p class="note">These are my own notes and not an Oxford Insights position.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
