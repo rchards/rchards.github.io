@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the limits in – Richard Stirling</title>
+  <meta name="description" content="An instruction is only a policy. The limits on an agent have to be in the system around it.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/writing/build-the-limits-in/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Build the limits in">
+  <meta property="og:description" content="An instruction is only a policy. The limits on an agent have to be in the system around it.">
+  <meta property="og:url" content="https://rchards.github.io/writing/build-the-limits-in/">
+  <meta property="og:image" content="https://rchards.github.io/writing/build-the-limits-in/limits-around-agent.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Build the limits in</h1>
+      <p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+
+<p>You can tell an agent not to touch the payroll. You can also not give it the password. I prefer the second.</p>
+<p>I have argued that agents should have wide authority over work that is easy to undo, and little over work that is not. That is only a policy until the system enforces it. This post is about what enforcing it means for the architecture.</p>
+<figure><a href="limits-around-agent.png"><img src="limits-around-agent.png" width="1800" height="1140" alt="An agent in a sandbox, with a short brief, short-lived credentials, a model, an off switch and memory all held outside it"></a></figure>
+<h2>Give agents short tasks</h2>
+<p>Models can now take in very long documents. They do not read all of them equally well. In <a href="https://arxiv.org/html/2605.12366v1">tests of AI models checking other agents’ work</a>, leading models missed dangerous actions 2 to 30 times more often when they came after 800,000 tokens of harmless activity, which is several long novels.</p>
+<p>Length is only part of it. <a href="https://arxiv.org/abs/2609.01660">A study of 10,664 agent runs</a> found that agents failed because of the number of steps they had taken, more than the amount of text they were holding. It is one paper by one author and has not been peer reviewed. The practical advice is the same either way. Tickets should be short, with a clear finish, and each one should start with a clean page.</p>
+<h2>Keep the memory outside the agent</h2>
+<p>An agent that is restarted for every ticket forgets everything. The work, the decisions and the reasons therefore have to live somewhere else. Git, the ticket and a decision log will do. A person can read them too, which is an advantage over anything held inside a model.</p>
+<p><a href="https://www.linkedin.com/pulse/home-cell-workplace-how-our-agents-repositories-fit-together-cruz-97qqe">Dinis Cruz, who runs large teams of Claude agents</a>, puts it more briefly: &#8220;Git is the memory. The context is a working copy.&#8221; His lead agents push their state to Git as they go, so that losing their working memory at any moment loses nothing that matters.</p>
+<p>It is tempting to give every agent a long file of standing instructions. <a href="https://arxiv.org/abs/2602.11988">Researchers at ETH Zurich tested this</a> and found that such files did not generally improve results, and raised costs by more than 20%. I would give the agent the ticket and the two or three past decisions that bear on it.</p>
+<h2>Match the access to the risk</h2>
+<p>The National Cyber Security Centre published <a href="https://www.ncsc.gov.uk/sites/default/files/2026-08/Managing-the-cyber-risk-of-agentic-AI_0.pdf">interim advice</a> in August. It describes three levels of human oversight, and they fit the way I would divide up the work. The last column is my own suggestion.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Oversight levels">
+<table>
+<thead><tr><th scope="col">Work</th><th scope="col">Oversight</th><th scope="col">What the system allows</th></tr></thead>
+<tbody>
+<tr><td>Contained, easy to undo</td><td>Nobody reviews each action</td><td>A separate copy, approved websites only, no live passwords</td></tr>
+<tr><td>Shared, can be undone</td><td>A person watches and can step in</td><td>Short-lived passwords, a tested way back</td></tr>
+<tr><td>Hard to undo</td><td>A person approves first</td><td>No standing access at all</td></tr>
+</tbody>
+</table>
+</div>
+<p>The NCSC also says that each agent should have its own identity, and that you should be able to pull the plug. That means cutting it off from the network and from the model. Closing the window is not enough.</p>
+<h2>Local or cloud depends on the data</h2>
+<p>This gets discussed as a question of cost. I think control comes first. If data cannot leave the building, the model has to come to the data. The NCSC’s strictest setting has no outside connection at all, with the model running inside the sandbox.</p>
+<p>For everything else, cost and quality decide. The evidence is thin. <a href="https://arxiv.org/pdf/2607.13080">One developer compared the two over eight weeks</a>. Shared hardware on site came out about 40% cheaper than the cloud, even after the extra repair work. Hardware kept for that one person came out 44% dearer. Three quarters of the changes made with the local model were repairs, against just under half with the cloud one. The two used different tools, and the developer wrote the paper, so I would not build a business case on it.</p>
+<p>I expect most organisations to use both. Hard problems and uneven demand suit the cloud. Sensitive data and steady, simple work suit a local model. Countries face the same choice about sovereign AI, and the answer there is also to decide link by link what you need to control.</p>
+<h2>A test for any set-up</h2>
+<p>Take the worst thing an agent could do with the access it has now. If the only thing preventing it is an instruction, change the access.</p>
+
+      <p class="note">These are my own notes and not an Oxford Insights position.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
