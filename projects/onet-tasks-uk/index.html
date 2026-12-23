@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer tasks from every UK job – Richard Stirling</title>
+  <meta name="description" content="Ethan Mollick had AI agents do work from every US job. This carries his results over to 412 UK occupations.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/projects/onet-tasks-uk/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Computer tasks from every UK job">
+  <meta property="og:description" content="Ethan Mollick had AI agents do work from every US job. This carries his results over to 412 UK occupations.">
+  <meta property="og:url" content="https://rchards.github.io/projects/onet-tasks-uk/">
+  <meta property="og:image" content="https://rchards.github.io/projects/onet-tasks-uk/thumb.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/#writing">Writing</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Computer tasks from every UK job</h1>
+      <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
+      <p class="standfirst">Ethan Mollick had AI agents do work from every US job. This carries his results over to 412 UK occupations.</p>
+      <p>The original, <a href="https://github.com/emollick/onet-tasks">onet-tasks</a>, covers 10,643 work assignments, done by AI agents and graded by other agents. This project matches those results to the occupations on the UK’s official list, with UK employment and pay.</p>
+      <h2>What it found</h2>
+      <p>31% of UK work can be done wholly at a computer, against 26% in the US. If similar jobs involve similar work, AI can already do 17% of all UK work with no human effort needed, on everyday assignments. On demanding ones it is 3.5%.</p>
+      <p>The UK is higher because more people here work in professional and office jobs. Administrative and secretarial work stands out.</p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="Results by type of job">
+        <table class="bars">
+          <thead><tr><th scope="col">Type of job</th><td></td><th scope="col" class="n"><span class="key"></span>Done at a computer</th><th scope="col" class="n"><span class="key dark"></span>No human effort needed</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Managers, directors, senior officials</th><td aria-hidden="true"><span class="bar"><i style="width:69.1%"></i><i style="width:29.1%"></i></span></td><td class="n">38%</td><td class="n">16%</td></tr>
+          <tr><th scope="row">Professional</th><td aria-hidden="true"><span class="bar"><i style="width:78.2%"></i><i style="width:34.5%"></i></span></td><td class="n">43%</td><td class="n">19%</td></tr>
+          <tr><th scope="row">Associate professional</th><td aria-hidden="true"><span class="bar"><i style="width:74.5%"></i><i style="width:36.4%"></i></span></td><td class="n">41%</td><td class="n">20%</td></tr>
+          <tr><th scope="row">Administrative and secretarial</th><td aria-hidden="true"><span class="bar"><i style="width:92.7%"></i><i style="width:81.8%"></i></span></td><td class="n">51%</td><td class="n">45%</td></tr>
+          <tr><th scope="row">Skilled trades</th><td aria-hidden="true"><span class="bar"><i style="width:25.5%"></i><i style="width:12.7%"></i></span></td><td class="n">14%</td><td class="n">7%</td></tr>
+          <tr><th scope="row">Caring, leisure and other service</th><td aria-hidden="true"><span class="bar"><i style="width:14.5%"></i><i style="width:5.5%"></i></span></td><td class="n">8%</td><td class="n">3%</td></tr>
+          <tr><th scope="row">Sales and customer service</th><td aria-hidden="true"><span class="bar"><i style="width:52.7%"></i><i style="width:38.2%"></i></span></td><td class="n">29%</td><td class="n">21%</td></tr>
+          <tr><th scope="row">Process, plant and machine</th><td aria-hidden="true"><span class="bar"><i style="width:20.0%"></i><i style="width:16.4%"></i></span></td><td class="n">11%</td><td class="n">9%</td></tr>
+          <tr><th scope="row">Elementary</th><td aria-hidden="true"><span class="bar"><i style="width:12.7%"></i><i style="width:10.9%"></i></span></td><td class="n">7%</td><td class="n">6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Share of all work in each type of job, on everyday assignments.</p>
+      <h2>What to be careful about</h2>
+      <p>No UK work was done or graded. Every assignment was written for an invented US employer, so nothing here tests AI on UK law, tax or forms.</p>
+      <p>The graders were agents running on the model that did the work. Stricter judges cut the US figure from 15% to 12% or 9%, and would cut the UK one in proportion.</p>
+      <h2>Links</h2>
+      <ul class="links">
+        <li><a href="https://github.com/rchards/onet-tasks-uk">Code and data</a> on GitHub</li>
+        <li><a href="https://github.com/rchards/onet-tasks-uk/blob/main/data/uk_jobs.csv">Results for each UK occupation</a></li>
+        <li><a href="https://github.com/rchards/onet-tasks-uk/blob/main/docs/LIMITS.md">Limits</a></li>
+        <li><a href="https://github.com/emollick/onet-tasks">Ethan Mollick’s original</a></li>
+      </ul>
+
+      <p class="note">Built with Claude. This is my own project and not an Oxford Insights one.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

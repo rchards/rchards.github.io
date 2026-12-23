@@ -11,52 +11,97 @@
   <meta property="og:title" content="Richard Stirling">
   <meta property="og:description" content="Notes by Richard Stirling on AI, government and how work gets done, with a few things he has built.">
   <meta property="og:url" content="https://rchards.github.io/">
+  <meta property="og:image" content="https://rchards.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body class="home">
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <main id="main" class="container home">
-    <h1>Richard Stirling</h1>
-    <p class="intro">I run Oxford Insights, which advises governments on AI. This is my own site, where I keep notes on things I am working out and a few things I have made. The views here are mine.</p>
+  <header>
+    <div class="container masthead">
+      <h1>Richard Stirling</h1>
+      <p class="intro"><span>I run Oxford Insights, which advises governments on AI. This is my own site, where I keep notes on things I am working out and a few things I have made. The views here are mine.</span></p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/#writing">Writing</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
 
-    <h2>Writing</h2>
-    <ul class="entries">
-      <!-- WRITING:START. Newest first. Each post lives in /writing/<slug>/ -->
+  <main id="main">
+    <h2 id="writing" class="visually-hidden">Writing</h2>
+    <ul class="articles">
+      <!-- WRITING:START. Newest first. Each post lives in /writing/<slug>/ with a 640 by 480 figure.svg. The first in the list becomes the large one -->
       <li>
+        <div class="text">
         <h3><a href="/writing/ants-dont-have-a-supreme-court/">Ants don’t have a Supreme Court</a></h3>
         <p>Stigmergy is a popular model for agent coordination. Common law is a better one.</p>
         <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
+        </div>
+        <a class="figure" href="/writing/ants-dont-have-a-supreme-court/" tabindex="-1" aria-hidden="true"><img src="/writing/ants-dont-have-a-supreme-court/figure.svg" width="640" height="480" alt=""></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="/writing/build-the-limits-in/">Build the limits in</a></h3>
         <p>An instruction is only a policy. The limits on an agent have to be in the system around it.</p>
         <p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+        </div>
+        <a class="figure" href="/writing/build-the-limits-in/" tabindex="-1" aria-hidden="true"><img src="/writing/build-the-limits-in/figure.svg" width="640" height="480" alt=""></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="/writing/agents-need-a-vision/">Agents need a vision before they need tickets</a></h3>
         <p>Agents are good at improving a tool. Deciding what the tool should be is still a person’s job.</p>
         <p class="date"><time datetime="2026-12-21">21 December 2026</time></p>
+        </div>
+        <a class="figure" href="/writing/agents-need-a-vision/" tabindex="-1" aria-hidden="true"><img src="/writing/agents-need-a-vision/figure.svg" width="640" height="480" alt=""></a>
       </li>
       <li>
+        <div class="text">
         <h3><a href="/writing/delegation-with-limits/">Delegation with limits</a></h3>
         <p>How much authority to give AI agents, and where it should stop.</p>
         <p class="date"><time datetime="2026-12-20">20 December 2026</time></p>
+        </div>
+        <a class="figure" href="/writing/delegation-with-limits/" tabindex="-1" aria-hidden="true"><img src="/writing/delegation-with-limits/figure.svg" width="640" height="480" alt=""></a>
       </li>
       <!-- WRITING:END -->
     </ul>
 
-    <h2>Interesting toys</h2>
-    <ul class="entries">
-      <!-- TOYS:START. Newest first. A toy that needs its own page goes in /toys/<slug>/ -->
-      <li>
-        <h3><a href="https://github.com/rchards/rchards.github.io/blob/master/design.md">A GOV.UK-compliant DESIGN.md</a></h3>
-        <p>A Stitch-compatible <a href="https://github.com/google-labs-code/design.md">DESIGN.md</a> that encodes the <a href="https://design-system.service.gov.uk/">GOV.UK Design System</a> as constraints for AI UI-generation tools. Drop it into a Stitch project, or pass it to Claude, Cursor or v0, to get WCAG 2.2 AA, GOV.UK-styled output. There is a <a href="https://raw.githubusercontent.com/rchards/rchards.github.io/master/design.md">raw file for AI tools</a>.</p>
-        <p class="date"><time datetime="2026-04-23">23 April 2026</time></p>
-      </li>
-      <!-- TOYS:END -->
-    </ul>
+    <div class="container">
+      <h2 id="projects" class="projects-heading">Projects</h2>
+      <ul class="projects">
+        <!-- PROJECTS:START. Newest first. Each project lives in /projects/<slug>/ with a thumb.png -->
+        <li>
+          <a class="shot" href="/projects/automation-cost-model/" tabindex="-1" aria-hidden="true"><img src="/projects/automation-cost-model/thumb.png" width="1080" height="675" alt=""></a>
+          <div>
+            <h3><a href="/projects/automation-cost-model/">Frey and Osborne, rebuilt for the UK</a></h3>
+            <p>What AI and robots could do in 410 UK occupations, and whether it would save an employer money. It failed its own backtest.</p>
+            <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="/projects/onet-tasks-uk/" tabindex="-1" aria-hidden="true"><img src="/projects/onet-tasks-uk/thumb.png" width="1080" height="675" alt=""></a>
+          <div>
+            <h3><a href="/projects/onet-tasks-uk/">Computer tasks from every UK job</a></h3>
+            <p>Ethan Mollick had AI agents do work from every US job. This carries his results over to 412 UK occupations.</p>
+            <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="/projects/govuk-design-md/" tabindex="-1" aria-hidden="true"><img src="/projects/govuk-design-md/thumb.png" width="1080" height="675" alt=""></a>
+          <div>
+            <h3><a href="/projects/govuk-design-md/">A GOV.UK-compliant DESIGN.md</a></h3>
+            <p>One file that tells AI design tools how to build to the GOV.UK Design System.</p>
+            <p class="date"><time datetime="2026-04-23">23 April 2026</time></p>
+          </div>
+        </li>
+        <!-- PROJECTS:END -->
+      </ul>
+    </div>
   </main>
 
   <footer class="site-footer">
