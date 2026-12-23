@@ -16,7 +16,7 @@
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=3">
+  <link rel="stylesheet" href="/assets/styles.css?v=4">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -36,8 +36,9 @@
       <h1>Frey and Osborne, rebuilt for the UK</h1>
       <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
       <p class="standfirst">What AI and robots could do in 410 UK occupations, and whether it would save an employer money. It failed its own backtest.</p>
-      <figure class="shot"><a href="scores.png"><img src="scores.png" width="1888" height="1124" alt="Scatter chart from the model. Each dot is an occupation, sized by people employed, with Frey and Osborne’s probability along the bottom and the share of the job machines can do up the side. The two broadly rise together."></a>
-        <figcaption>The model’s own page. The two scores agree moderately on what machines can do.</figcaption></figure>
+      <p class="open"><a href="model/">Open the interactive model</a></p>
+      <figure class="shot"><a href="model/"><img src="scores.png" width="1888" height="1124" alt="Scatter chart from the model. Each dot is an occupation, sized by people employed, with Frey and Osborne’s probability along the bottom and the share of the job machines can do up the side. The two broadly rise together."></a>
+        <figcaption>Each dot is an occupation. In the interactive version you can tap one, look up a job or change the assumptions.</figcaption></figure>
       <p>In 2013 Carl Frey and Michael Osborne scored 702 US jobs for the risk of computerisation. This model starts again from the tasks that people do, covers 410 UK occupations, and adds a second question. If a machine can do the task, would a UK employer save money by using one?</p>
       <h2>What it found</h2>
       <p>38% of people work in occupations where machines can do over 70% of the work. Far less of it is worth handing over. For the same output, hours would fall by about 11% in 10 to 20 years if adoption is partial, with a range of 7% to 18%.</p>
@@ -50,7 +51,8 @@
       <p>Pay, employment and job history are UK figures from the Office for National Statistics. The tasks, and the tests of AI and robots on them, are American. Claude matched them to UK occupations and no person has reviewed the matches.</p>
       <h2>Links</h2>
       <ul class="links">
-        <li><a href="https://github.com/rchards/automation-cost-model">Code, data and the interactive page</a> on GitHub</li>
+        <li><a href="model/">Interactive model</a></li>
+        <li><a href="https://github.com/rchards/automation-cost-model">Code and data</a> on GitHub</li>
         <li><a href="https://github.com/rchards/automation-cost-model/blob/main/docs/METHOD.md">Method</a></li>
         <li><a href="https://github.com/rchards/automation-cost-model/blob/main/docs/BACKTEST.md">Backtest</a></li>
         <li><a href="https://github.com/rchards/automation-cost-model/blob/main/docs/LIMITS.md">Limits</a></li>
