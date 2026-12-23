@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ants don’t have a Supreme Court – Richard Stirling</title>
+  <meta name="description" content="Stigmergy is a popular model for agent coordination. Common law is a better one.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/writing/ants-dont-have-a-supreme-court/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ants don’t have a Supreme Court">
+  <meta property="og:description" content="Stigmergy is a popular model for agent coordination. Common law is a better one.">
+  <meta property="og:url" content="https://rchards.github.io/writing/ants-dont-have-a-supreme-court/">
+  <meta property="og:image" content="https://rchards.github.io/writing/ants-dont-have-a-supreme-court/rulings.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Ants don’t have a Supreme Court</h1>
+      <p class="date"><time datetime="2026-12-23">23 December 2026</time></p>
+
+<p>Ants coordinate by leaving trails. One finds food and marks the route, and others follow and mark it again. No ant is in charge. The word for this is stigmergy, and it is popular at the moment as a model for how AI agents might work together.</p>
+<p>It does work. <a href="https://arxiv.org/pdf/2611.12412">Agents given a shared store</a> will use each other’s notes without being told that anyone else is there, provided they are prompted to look at it again. The trouble is that a trail shows only where others have been. It cannot say why, and it cannot say that the last hundred were wrong.</p>
+<p>I read maths and law, and the law has a better model.</p>
+<h2>Common law is a set of trails with reasons</h2>
+<p>Thousands of judges, most of whom never meet, have produced a body of law that is broadly consistent. Nobody planned it. Each judge leaves a decision behind, and later judges use it.</p>
+<p>Three things make a judgment more useful than a trail. It gives reasons, so a later judge can see whether they apply. It has a rank, so everyone knows that the Supreme Court outweighs the county court. It can be dealt with, either by overruling it or by showing that the facts of the new case are different.</p>
+<h2>What this would look like for agents</h2>
+<p>An agent meets a question it has no authority to settle. A person decides, and gives a reason. The decision goes into a log with a note of who made it. The next agent with the same question follows the decision and cites it. An agent whose facts are different says so and asks.</p>
+<figure><a href="rulings.png"><img src="rulings.png" width="1800" height="1050" alt="Flow: a ticket raises a question; if a ruling covers it the agent follows it, otherwise a person rules and the decision log binds later tickets"></a></figure>
+<p>Each ruling should mean that fewer questions come back to a person. The limits stay where they are, and more work gets through.</p>
+<p>Others are already working on this. <a href="https://glama.ai/mcp/servers/ZNLong2203/precedent">A tool called Precedent</a> treats a software project’s design decisions as case law and works out which are still in force. In its author’s own small test, agents built on an overruled decision in 64% of runs when they were given only the documents. With the tool, it was 4%. Telling them to be careful made no difference, which will not surprise anyone who has managed people.</p>
+<p>I have not found anyone who has tried the other parts, which are ranking decisions by who made them and letting an agent argue that its case is different. If you have, I would like to read it.</p>
+<h2>Where the comparison fails</h2>
+<p>Courts are slow to correct themselves. From 1898 until 1966 the House of Lords could not depart from its own decisions at all. <a href="https://supremecourt.uk/speeches/precedent-and-overruling-in-uk-supreme-court">Lord Burrows counted</a> 14 cases where it then used the power openly, about one every three years. Agents could repeat a bad ruling hundreds of times in an afternoon, so rulings need an owner and a date for review. A change in the vision for a service should reopen the rulings made under the old one.</p>
+<p>Agents also add rules far faster than they retire them. In Claude Code sessions that <a href="https://www.anthropic.com/research/multi-agent-governance">Anthropic sampled</a>, Claude added a rule in more than 1 in 5 and removed one in about 1 in 100. In its tests, a cap on the number of rules, an expiry date and a cost for adding one all slowed the growth.</p>
+<p>An appeal to another copy of the same model is also a poor sort of appeal. It is likely to agree with itself. The higher court has to be a person, or at least a different model.</p>
+<p>Anthropic tried this too. It put a single agent of the same model in charge of reviewing the rulebook every five days. That did not slow the growth of rules, and with the most capable model the rulebook ended slightly longer than with no review at all.</p>
+<p>Reasons can also mislead. Anthropic had 30 copies of one model answer the same question in turn, each with a private clue that was right 70% of the time. The first four were deliberately given wrong ones. When they could read why earlier agents had decided, the most capable model sided with what was already posted and stuck to a wrong answer. When each agent could post only the clue it had received, they moved towards the right one. A ruling should record the facts it rested on, so that a later agent can check them against its own.</p>
+<p>Judges have reputations, and agents do not. Somebody has to answer for the decisions in the log, and their name should be on them.</p>
+<h2>It can be tested</h2>
+<p>Give agents the same set of tasks with three kinds of memory. The first is a plain shared log. The second marks old decisions as replaced. The third adds rank and reasons. Count how often the agents ask a person, and how much work has to be redone.</p>
+<p>If the third does no better than the second, the law was a nice analogy and I will drop it.</p>
+
+      <p class="note">These are my own notes and not an Oxford Insights position.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
