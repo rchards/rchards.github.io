@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A family calendar in a photo frame – Richard Stirling</title>
+  <meta name="description" content="A cheap Android photo frame that now shows who needs to be where.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/projects/family-calendar/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A family calendar in a photo frame">
+  <meta property="og:description" content="A cheap Android photo frame that now shows who needs to be where.">
+  <meta property="og:url" content="https://rchards.github.io/projects/family-calendar/">
+  <meta property="og:image" content="https://rchards.github.io/projects/family-calendar/thumb.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css?v=3">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/#writing">Writing</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>A family calendar in a photo frame</h1>
+      <p class="date"><time datetime="2026-12-21">21 December 2026</time></p>
+      <p class="standfirst">A cheap Android photo frame that now shows who needs to be where.</p>
+      <figure class="shot"><a href="day.png"><img src="day.png" width="1600" height="1000" alt="One day on the calendar. Three people each have a column and a colour, a red line marks the time, and fish and chips stretches across all three."></a>
+        <figcaption>The names and events are invented.</figcaption></figure>
+      <p>This was sold as a digital photo frame. It now shows our family calendar and nothing else. Each person has a column and a colour, and anything for everyone runs right across.</p>
+      <h2>What it does</h2>
+      <p>It reads from Google Calendar, so nobody has to type anything in twice. It dims from ten at night until six in the morning. When I change the design, the frame picks up the new version by itself.</p>
+      <figure class="shot"><a href="week.png"><img src="week.png" width="1600" height="688" alt="The same calendar showing seven days side by side, with each event in the colour of the person it belongs to."></a>
+        <figcaption>The week view.</figcaption></figure>
+      <h2>The hard part was already done</h2>
+      <p><a href="https://github.com/wesbos/photo-frame-dashboard">Wes Bos and a lot of volunteers</a> worked out how to replace the software on these frames, and published it with a dashboard to run on them. I added the column for each person, the link to Google Calendar, the dimming, and a way to back up the whole frame before touching it.</p>
+
+      <p class="note">Built with Claude. The code for my version is private for now.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
