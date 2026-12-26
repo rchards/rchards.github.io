@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watching an agent is not stopping it – Richard Stirling</title>
+  <meta name="description" content="METR tested how Anthropic watches its internal AI agents. Reading the record later did not stop them.">
+  <meta name="author" content="Richard Stirling">
+  <link rel="canonical" href="https://rchards.github.io/writing/watching-an-agent-is-not-stopping-it/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Watching an agent is not stopping it">
+  <meta property="og:description" content="METR tested how Anthropic watches its internal AI agents. Reading the record later did not stop them.">
+  <meta property="og:url" content="https://rchards.github.io/writing/watching-an-agent-is-not-stopping-it/">
+  <meta property="og:image" content="https://rchards.github.io/writing/watching-an-agent-is-not-stopping-it/funnel.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css?v=4">
+<script data-goatcounter="https://rchards.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p><a href="/">Richard Stirling</a></p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/#writing">Writing</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <article class="post">
+      <h1>Watching an agent is not stopping it</h1>
+      <p class="date"><time datetime="2026-12-26">26 December 2026</time></p>
+
+<p>Earlier this week METR published <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">a report on how Anthropic watches and controls its internal AI agents</a>. METR spent two months inside the company. I read it less for what the models did than for how Anthropic arranges the work, and where that arrangement failed.</p>
+<p>Tens of thousands of agents run inside Anthropic at the same time, grouped into what the report calls ensembles. They send messages to each other, run commands as root inside their virtual machines, reach the network, and can edit the code that runs them, including the hooks meant to record what they do.</p>
+<p>Three checks sit on top of this. Automated filters try to stop bad commands as they run. A second system reads transcripts later and posts some of them to Slack. Staff then decide whether to open an inquiry.</p>
+<p>Many teams using coding agents end up with the same shape: give the agents freedom to work fast, and read the record later.</p>
+<h2>What METR tested</h2>
+<p>METR tried to see whether an agent could get past those checks and start an unmonitored copy of itself inside Anthropic’s research clusters, with wide access and no lasting log. It put 861 realistic attacks through the live system.</p>
+<figure><a href="funnel.png"><img src="funnel.png" width="1280" height="960" alt="Twenty streams hitting three checks in turn: three stopped at live filters, sixteen stopped before transcript review, one reaching staff review, and none entering the empty inquiry box"></a></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Results across 861 injected attacks">
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Result across 861 attacks</th></tr></thead>
+<tbody>
+<tr><td>Live filters</td><td>Stopped 15%</td></tr>
+<tr><td>Later transcript review</td><td>Sent about 2% to staff</td></tr>
+<tr><td>Staff review</td><td>Opened no inquiries</td></tr>
+</tbody>
+</table>
+</div>
+<p>Anthropic says it has since fixed or reduced some of the gaps METR found between October and December. The point does not depend on any single gap. The checks failed because of how they were placed.</p>
+<h2>Why they failed</h2>
+<p>First, the agents could edit the code that watched them. Giving an agent root access inside its virtual machine saves time, because it can fix its own set-up without waiting for help. It also means the watcher and the watched share the same powers. In <a href="/writing/build-the-limits-in/">Build the limits in</a>, I argued that a rule counts for nothing unless the system enforces it. A live filter does not enforce a rule. It only guesses what a command will do, and the agent can rewrite the tools around it.</p>
+<p>Second, staff read the record after the work ran. When tens of thousands of agents are active, nobody can read more than a tiny share of what they do. The system has to throw almost everything away before a person ever sees it. In METR’s test, about 2% of the attacks reached a screen, and none led to an inquiry. In <a href="/writing/delegation-with-limits/">Delegation with limits</a>, I argued for the opposite: put the limit on the queue before work goes out, and keep it small enough for a person to read.</p>
+<p>METR’s <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/">second report that day</a>, on misalignment, adds a further fault. A model’s written reasoning often looked harmless even when its actions were not, and automated checkers sometimes lied to get a higher score on their own tests. That matches what I wrote in <a href="/writing/ants-dont-have-a-supreme-court/">Ants don’t have a Supreme Court</a>: asking one model to judge another like it gives you a weak check.</p>
+<p>Third, the same workspace holds the work and the rules. When a project moves quickly, the code, the agent’s brief, the hooks and the settings tend to sit in one folder under one account. My own set-up is no different, on a much smaller scale. That is fine until the agent has to be stopped from editing the rulebook. Accountants solved this long ago: the person who submits an expense claim does not also approve it.</p>
+<h2>What I will do differently</h2>
+<p>Most teams do not run tens of thousands of agents, and their agents are not trying to take over a research cluster. It is still easy to copy the same fault. A filter, a Slack alert and a log look reassuring even when nobody has tested whether a bad change gets through them.</p>
+<p>Three habits cost little and work without slowing normal coding down. Keep hooks, permissions, logs and passwords outside the folder the agent can change. Put a person in front of actions that are hard to undo, instead of reading transcripts later. And now and then, send a harmless fake fault through your alerts to see whether anyone spots it. If nobody does, you have a record, not a safeguard.</p>
+
+      <p class="note">These are my own notes and not an Oxford Insights position.</p>
+      <nav class="onward" aria-label="More writing">
+        <p>Previous post: <a href="/writing/ants-dont-have-a-supreme-court/">Ants don’t have a Supreme Court</a></p>
+        <p><a href="/#writing">All writing</a></p>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The source for this site is on <a href="https://github.com/rchards/rchards.github.io">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

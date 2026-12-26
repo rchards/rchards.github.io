@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <path fill="#efefec" d="M0 0h640v480H0z"/>
+  <g stroke-width="5" fill="none">
+    <!-- 3 of 20 (15%) stopped at live filters -->
+    <path stroke="#24523f" d="M0 64h206M0 84h206M0 104h206"/>
+    <!-- 16 of 20 passing live filters, stopped before staff review -->
+    <path stroke="#8c928d" d="M0 124h364M0 144h364M0 164h364M0 184h364M0 204h364M0 224h364M0 244h364M0 264h364M0 284h364M0 304h364M0 324h364M0 344h364M0 364h364M0 384h364M0 404h364M0 424h364"/>
+    <!-- 1 of 20 (~2–5%) reaching staff review, stopping outside inquiry box -->
+    <path stroke="#8b3a33" d="M0 254h512"/>
+  </g>
+  <!-- Gate 1: live filters (solid where it stops, faint where 85% pass through) -->
+  <path fill="#24523f" d="M214 48h12v68h-12z"/>
+  <path fill="#24523f" opacity="0.22" d="M214 116h12v320h-12z"/>
+  <!-- Gate 2: later transcript review -->
+  <path fill="#8c928d" d="M374 48h10v194h-10zM374 266h10v170h-10z"/>
+  <!-- Gate 3: staff inquiry (empty box, nothing enters) -->
+  <path fill="#fff" stroke="#8b3a33" stroke-width="5" d="M524 196h72v116h-72z"/>
+  <circle cx="510" cy="254" r="9" fill="#8b3a33"/>
+</svg>
